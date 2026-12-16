@@ -3,7 +3,8 @@
    with the same storage keys, so a choice made here carries over to them and back.
 
    <html data-design="m">  the chosen design; none = CVC, so CSS written for CVC needs no selector
-   <html data-theme="dark"> dark mode, only where the design has one
+   <html data-theme="dark"> dark mode, where the design has one: on the student's wish (dark: true) or always
+                            (onlyDark: true, Vibe), so the dark rules written for CVC serve that design too
 
    'theme' keeps the student's own light/dark wish also while a design without dark mode is active: switching back
    to CVC brings dark back. To add a design: one entry below, one stylesheet (assets/design-<id>.css, linked by the
@@ -14,7 +15,8 @@
         { id: 'cvc', label: 'CVC', dark: true,  landing: 'index.html' },
         { id: 'm',   label: 'M',   dark: false, landing: 'index-m.html' },
         { id: 'classic', label: 'Classic', dark: false, landing: 'index.html' },
-        { id: 'barbie', label: 'Barbie', dark: false, landing: 'index.html' }
+        { id: 'barbie', label: 'Barbie', dark: false, landing: 'index.html' },
+        { id: 'vibe', label: 'Vibe', dark: false, onlyDark: true, landing: 'index.html' }
     ];
     var DEFAULT = 'cvc';
     var root = document.documentElement;
@@ -44,12 +46,12 @@
         var design = current();
         if (design.id === DEFAULT) root.removeAttribute('data-design');
         else root.setAttribute('data-design', design.id);
-        if (design.dark && wantsDark()) root.setAttribute('data-theme', 'dark');
+        if (design.onlyDark || (design.dark && wantsDark())) root.setAttribute('data-theme', 'dark');
         else root.removeAttribute('data-theme');
         syncControls();
     }
 
-    // The select shows the design; the toggle is greyed out, never hidden, where the design has no dark mode.
+    // The select shows the design; the toggle is greyed out, never hidden, where the design has one mode only.
     function syncControls() {
         var design = current();
         var selects = document.querySelectorAll('select[data-design-select]');
@@ -57,7 +59,8 @@
         var toggle = document.getElementById('theme-toggle');
         if (toggle) {
             toggle.disabled = !design.dark;
-            toggle.title = design.dark ? '' : 'Design ' + design.label + ' hat keinen dunklen Modus';
+            toggle.title = design.dark ? ''
+                : 'Design ' + design.label + (design.onlyDark ? ' hat nur einen dunklen Modus' : ' hat keinen dunklen Modus');
         }
     }
 

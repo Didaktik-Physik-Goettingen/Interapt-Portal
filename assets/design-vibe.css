@@ -1,0 +1,398 @@
+/* Design "Vibe": CVC's layout as a chatbot would style it when asked for "a modern, clean look", the look of a
+   vibe-coded page (a Tailwind starter, shipped as it came). Dark only: a near-black slate page with violet, cyan and
+   fuchsia glow blobs behind it, a dark glass header with the title as gradient text and a glowing line below,
+   frosted-glass cards with big round corners and a gradient edge that lift and glow on hover, the h1 as gradient
+   text with a ✨, pill buttons with the way on filled indigo → violet → fuchsia, Inter, slate greys, violet focus
+   rings, the login state as a "✨ New" badge above a centred hero.
+
+   design.js sets data-theme="dark" for Vibe always (onlyDark), so every dark rule written for CVC applies too; this
+   file only adds Vibe's own colours and shapes. Always linked after portal.css; everything here is under
+   [data-design="vibe"], so the other designs are untouched.
+
+   Contrast on the page (slate-950) and the cards (about slate-900): text slate-100 16:1, muted slate-400 7:1, links
+   and accents violet-400 6.6:1, the gradient text's stops (indigo-400, purple-400, pink-400) 6–7.6:1; white on the
+   buttons' gradient (indigo-600, violet-600, fuchsia-600) 6.3, 5.7 and 4.7:1. */
+
+[data-design="vibe"] {
+    color-scheme: dark;
+
+    --v-indigo: #4f46e5;          /* indigo-600: the buttons' gradient, white text on it */
+    --v-violet: #7c3aed;          /* violet-600 */
+    --v-fuchsia: #c026d3;         /* fuchsia-600 */
+    --v-gradient: linear-gradient(135deg, var(--v-indigo) 0%, var(--v-violet) 50%, var(--v-fuchsia) 100%);
+    --v-gradient-text: linear-gradient(90deg, #818cf8 0%, #c084fc 50%, #f472b6 100%);   /* 400s, on dark */
+    --v-glow: rgba(139, 92, 246, 0.45);
+    --v-glass: rgba(15, 23, 42, 0.6);           /* slate-900, see-through */
+    --v-edge: rgba(255, 255, 255, 0.08);
+    --v-ring: rgba(139, 92, 246, 0.35);
+    --v-slate-950: #020617;
+    --v-slate-400: #94a3b8;
+    --v-slate-100: #f1f5f9;
+
+    --uni-blau-1: #6366f1;        /* indigo-500 */
+    --uni-blau-2: #a78bfa;        /* violet-400 */
+    --uni-blau-3: #8b5cf6;        /* violet-500 */
+    --uni-blau-4: #a78bfa;        /* violet-400: links and link buttons in dark mode */
+
+    --bg-primary: rgba(2, 6, 23, 0.7);
+    --bg-secondary: var(--v-slate-950);
+    --bg-main: var(--v-slate-950);
+    --card-bg: var(--v-glass);
+    --text-primary: var(--v-slate-100);
+    --text-secondary: var(--v-slate-400);
+    --text-muted: var(--v-slate-400);
+    --border-color: var(--v-edge);
+    --border-soft: rgba(255, 255, 255, 0.12);
+    --shadow-color: rgba(0, 0, 0, 0.5);
+    --surface-option: rgba(139, 92, 246, 0.08);
+    --surface-option-hover: rgba(139, 92, 246, 0.14);
+    --button-color: rgba(255, 255, 255, 0.04);
+    --button-color-hover: rgba(255, 255, 255, 0.09);
+    --button-border-color: rgba(255, 255, 255, 0.15);
+    --button-text-color: var(--v-slate-100);
+    --card-accent: #a78bfa;
+    --quiet-fill-hover: rgba(255, 255, 255, 0.06);
+}
+
+/* the glow blobs: big, faint radial gradients that stay put while the page scrolls */
+[data-design="vibe"] body {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+    text-align: left;
+    background:
+        radial-gradient(55rem 35rem at 0% -10%, rgba(124, 58, 237, 0.28), transparent 60%),
+        radial-gradient(45rem 30rem at 100% 5%, rgba(34, 211, 238, 0.12), transparent 60%),
+        radial-gradient(45rem 30rem at 50% 115%, rgba(192, 38, 211, 0.18), transparent 60%),
+        var(--v-slate-950);
+    background-attachment: fixed;
+}
+
+[data-design="vibe"] *,
+[data-design="vibe"] *::before,
+[data-design="vibe"] *::after {
+    transition-duration: 200ms;
+}
+
+[data-design="vibe"] ::selection {
+    color: #ffffff;
+    background: rgba(139, 92, 246, 0.6);
+}
+
+/* ── Header: dark glass, the title as gradient text, one glowing line below ─────── */
+[data-design="vibe"] header {
+    background: rgba(2, 6, 23, 0.75);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--v-edge);
+}
+
+[data-design="vibe"] .header-title {
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    background: var(--v-gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+[data-design="vibe"] .header-subtitle {
+    color: var(--v-slate-400);
+    opacity: 1;
+}
+
+[data-design="vibe"] .header-lines {
+    box-shadow: 0 0 24px var(--v-glow);
+}
+
+[data-design="vibe"] .line-1 {
+    height: 2px;
+    background: linear-gradient(90deg, #22d3ee, #a78bfa, #f472b6);
+}
+
+[data-design="vibe"] .line-i,
+[data-design="vibe"] .line-2 {
+    display: none;
+}
+
+[data-design="vibe"] .design-select {
+    width: 4rem;
+    padding-left: 0.5rem;
+    color: var(--v-slate-100);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+}
+
+[data-design="vibe"] .design-select option {
+    color: var(--v-slate-100);
+    background: #0f172a;
+}
+
+[data-design="vibe"] .theme-toggle {
+    color: var(--v-slate-400);
+}
+
+[data-design="vibe"] .design-select:focus-visible,
+[data-design="vibe"] .btn:focus-visible,
+[data-design="vibe"] .modules a.module-card:focus-visible {
+    outline: 2px solid var(--uni-blau-3);
+    outline-offset: 3px;
+}
+
+/* ── Hero: the login state as a badge, a centred gradient h1 with a ✨ ───── */
+[data-design="vibe"] .auth-status {
+    width: fit-content;
+    min-height: 0;
+    margin: 0 auto 1.25rem;
+    padding: 0.2rem 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #c4b5fd;
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.35);
+    border-radius: 999px;
+    box-shadow: 0 0 20px -6px var(--v-glow);
+}
+
+[data-design="vibe"] .auth-status strong {
+    color: var(--v-slate-100);
+}
+
+[data-design="vibe"] .auth-status::before {
+    content: '✨ ';
+}
+
+[data-design="vibe"] .auth-status:empty {
+    visibility: hidden;
+}
+
+[data-design="vibe"] h1 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    text-align: center;
+    background: var(--v-gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+/* the sparkle keeps its own colours: a colour emoji takes its opacity from the text colour, so not transparent */
+[data-design="vibe"] h1::before {
+    content: '✨ ';
+    color: #000000;
+    -webkit-text-fill-color: #000000;
+}
+
+[data-design="vibe"] .intro {
+    max-width: 42rem;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    hyphens: manual;
+    color: var(--v-slate-400);
+}
+
+[data-design="vibe"] h2 {
+    color: var(--v-slate-100);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* a short gradient bar under section headings */
+[data-design="vibe"] .card > h2::after {
+    content: '';
+    display: block;
+    width: 3rem;
+    height: 4px;
+    margin-top: 0.4rem;
+    border-radius: 999px;
+    background: var(--v-gradient);
+    box-shadow: 0 0 12px var(--v-glow);
+}
+
+/* ── Links: violet-400 (portal.css's dark rule, --uni-blau-4), a lighter edge on hover ─ */
+:where([data-design="vibe"]) a:hover,
+[data-design="vibe"] .link-button:hover,
+[data-design="vibe"] .link-button:focus-visible {
+    border-bottom-color: #c4b5fd;
+}
+
+/* ── Glass surfaces: spoiler, module cards, login steps ───────────────── */
+[data-design="vibe"] .spoiler,
+[data-design="vibe"] .step,
+[data-design="vibe"] .modules a.module-card {
+    background: var(--v-glass);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--v-edge);
+    border-radius: 1rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 10px 30px -12px var(--shadow-color);
+}
+
+[data-design="vibe"] .spoiler-summary:hover {
+    background: rgba(139, 92, 246, 0.08);
+}
+
+[data-design="vibe"] .spoiler-summary::after {
+    color: #a78bfa;
+}
+
+[data-design="vibe"] .spoiler[open] > .spoiler-summary {
+    border-bottom-color: var(--v-edge);
+}
+
+/* the cards lift and glow, with a gradient edge (two backgrounds: the glass inside, the gradient under the edge) */
+[data-design="vibe"] .modules a.module-card {
+    border: 1px solid transparent;
+    background:
+        linear-gradient(var(--v-glass), var(--v-glass)) padding-box,
+        linear-gradient(135deg, rgba(129, 140, 248, 0.35), rgba(255, 255, 255, 0.06) 50%, rgba(244, 114, 182, 0.3)) border-box;
+    transition-property: transform, box-shadow, background;
+}
+
+[data-design="vibe"] .modules a.module-card:hover,
+[data-design="vibe"] .modules a.module-card:focus-visible {
+    border: 1px solid transparent;
+    background:
+        linear-gradient(rgba(30, 27, 75, 0.85), rgba(30, 27, 75, 0.85)) padding-box,
+        var(--v-gradient) border-box;
+    transform: translateY(-4px);
+    box-shadow: 0 20px 50px -15px var(--v-glow), 0 0 0 1px rgba(139, 92, 246, 0.2);
+}
+
+/* the module icons' blue ring turned violet */
+[data-design="vibe"] .module-card-head svg {
+    filter: hue-rotate(60deg) saturate(1.3) drop-shadow(0 0 8px rgba(139, 92, 246, 0.5));
+}
+
+[data-design="vibe"] .module-card-title {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+[data-design="vibe"] .module-card-label {
+    width: fit-content;
+    margin-top: 0.35rem;
+    padding: 0 0.6rem;
+    font-size: 0.75rem;
+    font-style: normal;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #c4b5fd;
+    background: rgba(139, 92, 246, 0.15);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: 999px;
+}
+
+[data-design="vibe"] .module-card-text {
+    color: #cbd5e1;               /* slate-300, 12:1 */
+}
+
+/* ── Buttons: pills; the way on (last in a row) filled with the gradient, glowing ───── */
+[data-design="vibe"] .btn,
+[data-design="vibe"] a.btn {
+    border-width: 1px;
+    border-radius: 999px;
+    box-shadow: none;
+    transition-property: transform, box-shadow, background, filter;
+}
+
+[data-design="vibe"] .btn:not(:disabled):hover,
+[data-design="vibe"] a.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px -10px var(--v-glow);
+}
+
+[data-design="vibe"] .actions .btn:last-child:not(:disabled) {
+    color: #ffffff;
+    background: var(--v-gradient);
+    border-color: transparent;
+    box-shadow: 0 10px 30px -8px var(--v-glow);
+}
+
+[data-design="vibe"] .actions .btn:last-child:not(:disabled):hover {
+    color: #ffffff;
+    background: var(--v-gradient);
+    border-color: transparent;
+    filter: brightness(1.12) saturate(1.1);
+    box-shadow: 0 14px 36px -8px rgba(139, 92, 246, 0.65);
+}
+
+[data-design="vibe"] .btn:disabled {
+    color: var(--v-slate-400);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.08);
+    opacity: 0.6;
+}
+
+[data-design="vibe"] .btn-quiet,
+[data-design="vibe"] a.btn-quiet {
+    color: var(--v-slate-400);
+    background: transparent;
+    border-color: var(--border-soft);
+    box-shadow: none;
+}
+
+[data-design="vibe"] .btn-quiet:not(:disabled):hover {
+    color: var(--v-slate-100);
+    background: var(--quiet-fill-hover);
+    border-color: var(--border-soft);
+    box-shadow: none;
+}
+
+/* ── Fields, consent, messages ─────────────────────────────────────────── */
+[data-design="vibe"] .field input[type="text"],
+[data-design="vibe"] .field input[type="password"],
+[data-design="vibe"] .field select {
+    color: var(--v-slate-100);
+    background: rgba(2, 6, 23, 0.6);
+    border: 1px solid var(--border-soft);
+    border-radius: 0.75rem;
+}
+
+[data-design="vibe"] .field input::placeholder {
+    color: #64748b;
+}
+
+[data-design="vibe"] .field input:focus,
+[data-design="vibe"] .field select:focus {
+    border-color: var(--uni-blau-3);
+    box-shadow: 0 0 0 4px var(--v-ring), 0 0 24px -4px var(--v-glow);
+}
+
+[data-design="vibe"] .consent {
+    border: 1px solid rgba(139, 92, 246, 0.25);
+    border-radius: 0.75rem;
+}
+
+[data-design="vibe"] .message {
+    border-radius: 0.75rem;
+    border-left-color: #a78bfa;
+}
+
+[data-design="vibe"] .message.error {
+    border-left-color: #f87171;
+}
+
+/* ── Footer: dark glass ────────────────────────────────────────────────── */
+[data-design="vibe"] footer {
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--v-edge);
+}
+
+[data-design="vibe"] .footer-content {
+    color: var(--v-slate-400);
+    font-weight: 500;
+}
+
+@media (max-width: 600px) {
+    [data-design="vibe"] h1 {
+        font-size: 1.9rem;
+    }
+}
