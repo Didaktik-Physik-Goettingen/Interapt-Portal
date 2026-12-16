@@ -4,7 +4,7 @@ Which experiments of the Grundpraktikum (script *Das Physikalische Praktikum*, H
 
 Written 2026-12-09 from the script (chapters 1–17) and the `design_notes.md` of the Pohl module, the precession module and the portal. Updated 2026-12-10: the either-or pairs (section 2) and the release rule (section 7).
 
-**Status (2026-12-10):** detailed plans for **8 Diffusion** (`roadmaps/08-diffusion.md`), **2 Trägheitsmoment** (`roadmaps/02-inertia.md`) and **14 + 15 Magnetfelder** (`roadmaps/14-15-magnetism.md`). No timelines: each module is built the way that fits it best (Carlo, 2026-12-10).
+**Status (2026-12-16):** detailed plans for **8 Diffusion** (`roadmaps/08-diffusion.md`), **2 Trägheitsmoment** (`roadmaps/02-inertia.md`), **14 + 15 Magnetfelder** (`roadmaps/14-15-magnetism.md`) and **5 + 6 Ideale Gase** (`roadmaps/05-06-gas.md`, 2026-12-16). No timelines: each module is built the way that fits it best (Carlo, 2026-12-10).
 
 **Lab data:** rough values from real runs of the experiments are in `experimental/<module>.md` (so far `inertia.md`, `precession.md`). Students measured them, so they give orders of magnitude for simulations and examples, not definitive values (Carlo, 2026-12-10). They never appear in a module, because they are Auswertung results.
 
@@ -88,7 +88,8 @@ Either-or pairs (students do one of the two): **1/2, 5/6, 7/8, 14/15** (section 
 - **Focus.** An interactive p-V diagram linked to a drawing of the bottle with manometer and thermometer. The student opens the valve for a chosen time and the state moves along the adiabat. With a longer opening it drifts towards the isotherm, and the κ that would be computed changes with it. For Rüchardt: an animation of the oscillating body with the gas inflow and the slit, next to x(t).
 - **Why a module.** The Auswertung asks for the p-V diagram, and a static figure doesn't connect the diagram to the apparatus. The question about longer opening times becomes an experiment students can try beforehand.
 - **Reuse.** Pohl's oscillator for Rüchardt's x(t). Pohl's strands, for a pair module: a shared entry on heat capacity and degrees of freedom, then one strand for 5 and one for 6 (Rüchardt and Clément-Desormes).
-- **Verdict.** Wave 2, together with 5, as a pair module. One module could sit behind both landing-page cards.
+- **The Auswertung.** The focus above answers Auswertung B2 (the p-V path, longer opening times) and A (the Selbststeuerung). That is intended: the module prepares students to answer the Auswertung's questions (Carlo, 2026-12-16). Only the lab's own data stay out.
+- **Verdict.** Wave 2, together with 5, as a pair module. One module could sit behind both landing-page cards. Plan: `roadmaps/05-06-gas.md`.
 
 ### 7 Der Dampfdruck von Wasser
 
