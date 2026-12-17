@@ -4,7 +4,7 @@ Which experiments of the Grundpraktikum (script *Das Physikalische Praktikum*, H
 
 Written 2026-12-09 from the script (chapters 1–17) and the `design_notes.md` of the Pohl module, the precession module and the portal. Updated 2026-12-10: the either-or pairs (section 2) and the release rule (section 7).
 
-**Status (2026-12-16):** detailed plans for **8 Diffusion** (`roadmaps/08-diffusion.md`), **2 Trägheitsmoment** (`roadmaps/02-inertia.md`), **14 + 15 Magnetfelder** (`roadmaps/14-15-magnetism.md`) and **5 + 6 Ideale Gase** (`roadmaps/05-06-gas.md`, 2026-12-16). No timelines: each module is built the way that fits it best (Carlo, 2026-12-10).
+**Status (2026-12-16):** detailed plans for **8 Diffusion** (`roadmaps/08-diffusion.md`), **2 Trägheitsmoment** (`roadmaps/02-inertia.md`), **14 + 15 Magnetfelder** (`roadmaps/14-15-magnetism.md`) and **5 + 6 Ideale Gase** (`roadmaps/05-06-gas.md`, 2026-12-16; built 2026-12-17 in `../interapt-gas-module/`, not released). No timelines: each module is built the way that fits it best (Carlo, 2026-12-10).
 
 **Lab data:** rough values from real runs of the experiments are in `experimental/<module>.md` (so far `inertia.md`, `precession.md`). Students measured them, so they give orders of magnitude for simulations and examples, not definitive values (Carlo, 2026-12-10). They never appear in a module, because they are Auswertung results.
 
@@ -234,3 +234,13 @@ Releasing a module is then one step: the card in `index.html` and `modul` in `in
 - **Surveys and consent.** Each module in use needs its survey (t1 and t2) and the consent text. The consent text is still open with the data protection officer (portal `design_notes.md`, section 6).
 - **Capacity.** The 3D parts (2, 14) need someone for the Unity project. Everything else is Angular and canvas work like Pohl's.
 - **Research design.** Which hypothesis each new module is meant to test (section 5), so that its structure (strands, decision pages, tests, a virtual run) follows from that hypothesis rather than from habit.
+
+
+## 9 Rules for every module
+
+Carlo's standing rules from reviewing the modules; a new module's plan takes them over, and a module built before a rule follows it at its next review.
+
+- **Image questions have three options, never four** (2026-12-17). The image grid is three columns wide, so a fourth option hangs alone on a second row, and two good distractors are enough. Text questions are not affected. Found in the gas module (S1, W2), which had four.
+- **Colours: the university's first** (2026-12-17). Where a quantity or an accent needs a colour, take a uni-blau (`--uni-blau-1…4`) first, then jura-rot, and only then anything else (forst-grün, physik-gelb, other hues). Keep an existing colour only where the university's would clash with another quantity in the same view. Test yellow, target purple and the marks' green and orange stay reserved. The gas module's brown and teal for translation and rotation were replaced by uni-blau-1 and uni-blau-3.
+- **No reference to the Lernpfad export in the page's text** (2026-12-17). A video caption, for instance, gives the video's link itself („Versuch 5 im Video (Lehrportal der Universität Göttingen): youtube.com/…“), so it reads the same on the page and in the export, without telling students what the export does.
+- **A module prepares for the experiment first** (2026-12-17). Its main goal is the experiment itself: the setup, what is measured and why, the measuring strategy. Preparing the Auswertung's questions is allowed where the plan says so (the gas plan's D2), but it is not the module's purpose, and the module's text doesn't present it as one. The gas module's first version said „Das Lernmodul bereitet die Auswertung vor“.
