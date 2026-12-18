@@ -90,6 +90,9 @@
   .modul-link { justify-self: end; display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; border: 1px solid var(--blau); border-radius: 2px; padding: 10px 16px; color: #fff; background: var(--blau); font-size: 1rem; font-weight: 600; line-height: 1.4; text-align: center; text-decoration: none; white-space: nowrap; }
   .modul-link:hover { color: #fff; background: #0d2450; border-color: #0d2450; }
   .modul-status { justify-self: end; color: var(--leise); font-size: .8125rem; }
+  /* Beta: grey edge on white, navy text; quieter than the released modules' filled navy */
+  .modul-link.beta { color: var(--blau); background: #fff; border-color: #92969b; }
+  .modul-link.beta:hover { color: var(--blau); background: #f5f6f8; border-color: var(--blau); }
 
   /* Links und Bildnachweis aus der bisherigen Fassung. */
   footer { background: var(--blau); color: #fff; }
@@ -218,7 +221,7 @@
         <p class="bestand" id="bestand" role="status" aria-atomic="true"></p>
       </div>
       <div id="raster"></div>
-      <noscript><p>Bitte aktivieren Sie JavaScript für die Praktikumsauswahl. Die verfügbaren Lernmodule können Sie auch direkt öffnen: <a href="login/?next=pohl">Pohlscher Resonator</a> und <a href="login/?next=precession">Kreiselpräzession</a>.</p></noscript>
+      <noscript><p>Bitte aktivieren Sie JavaScript für die Praktikumsauswahl. Die verfügbaren Lernmodule können Sie auch direkt öffnen: <a href="login/?next=pohl">Pohlscher Resonator</a>, <a href="login/?next=precession">Kreiselpräzession</a>, <a href="login/?next=gas">Ideale Gase (Beta)</a> und <a href="login/?next=diffusion">Diffusion (Beta)</a>.</p></noscript>
     </section>
   </div>
 </main>
@@ -244,6 +247,8 @@
    modul: Name des Lernmoduls wie in login/index.html und api/config.php
           (z. B. "pohl"). Leer lassen ("") = „In Vorbereitung“.
    knopf: Optionaler Linktext. Standard: „Zum Lernmodul“.
+   beta:  true = Lernmodul in der Beta: Knopf „Lernmodul (Beta)“, hell statt navy gefüllt.
+          Bei der Freigabe einfach entfernen.
    kurse: Zuordnung zu „exphy1“ und/oder „lehramt“.
    foto: Pfad zum Foto; leer ("") = „Bild folgt“.
    ===================================================================== */
@@ -272,11 +277,11 @@ const VERSUCHE = [
 
   { nr: 5, titel: "Spezifische Wärme der Luft und Gasthermometer",
     thema: "Die Wärmekapazität von Luft bestimmen und Temperaturen mit einem Gasthermometer messen.",
-    kurse: ["exphy1", "lehramt"], foto: "assets/m/versuch-5.jpg", modul: "" },
+    kurse: ["exphy1", "lehramt"], foto: "assets/m/versuch-5.jpg", modul: "gas", beta: true },
 
   { nr: 6, titel: "Adiabatenexponent",
     thema: "Das Verhältnis der Wärmekapazitäten c<sub>p</sub>/c<sub>V</sub> über adiabatische Schwingungen bestimmen.",
-    kurse: ["exphy1"], foto: "assets/m/versuch-6.jpg", modul: "" },
+    kurse: ["exphy1"], foto: "assets/m/versuch-6.jpg", modul: "gas", beta: true },
 
   { nr: 7, titel: "Dampfdruck von Wasser",
     thema: "Die Dampfdruckkurve von Wasser aufnehmen und die Verdampfungsenthalpie bestimmen.",
@@ -284,7 +289,7 @@ const VERSUCHE = [
 
   { nr: 8, titel: "Diffusion",
     thema: "Diffusionsvorgänge beobachten und den Diffusionskoeffizienten bestimmen.",
-    kurse: ["exphy1"], foto: "assets/m/versuch-8.jpg", modul: "" }
+    kurse: ["exphy1"], foto: "assets/m/versuch-8.jpg", modul: "diffusion", beta: true }
 ];
 
 const FUSS_LINKS = [
@@ -370,8 +375,8 @@ function baueKarte(v) {
   inhalt.append(nr, titel, thema);
 
   const zugang = document.createElement(online ? "a" : "span");
-  zugang.className = online ? "modul-link" : "modul-status";
-  zugang.textContent = online ? (v.knopf || "Zum Lernmodul") : "In Vorbereitung";
+  zugang.className = online ? "modul-link" + (v.beta ? " beta" : "") : "modul-status";
+  zugang.textContent = online ? (v.knopf || (v.beta ? "Lernmodul (Beta)" : "Zum Lernmodul")) : "In Vorbereitung";
   if (online) {
     zugang.dataset.modul = v.modul;
     zugang.href = modulAdresse(v.modul);

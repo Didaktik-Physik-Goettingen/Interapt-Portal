@@ -227,6 +227,8 @@ Decided by Carlo, 2026-12-10: the course has started, and modules under construc
 
 Releasing a module is then one step: the card in `index.html` and `modul` in `index-m.html`.
 
+**Beta (Carlo, 2026-12-18).** A module that works but is still being revised can be released as beta: on `index.html` its card has the class `beta` and „(Beta)“ after the title (grey instead of light blue for the edge and the icon's ring); on `index-m.html` its Versuch has `beta: true` (button „Lernmodul (Beta)“, white with a grey edge instead of filled navy). The full release later drops both. Diffusion (8) and Ideale Gase (5 and 6: one card on `index.html` labelled „Versuch 5 und Versuch 6“, both Versuche on `index-m.html`) went out as beta on 2026-12-18.
+
 
 ## 8 Open questions for the decision
 
@@ -244,3 +246,4 @@ Carlo's standing rules from reviewing the modules; a new module's plan takes the
 - **Colours: the university's first** (2026-12-17). Where a quantity or an accent needs a colour, take a uni-blau (`--uni-blau-1…4`) first, then jura-rot, and only then anything else (forst-grün, physik-gelb, other hues). Keep an existing colour only where the university's would clash with another quantity in the same view. Test yellow, target purple and the marks' green and orange stay reserved. The gas module's brown and teal for translation and rotation were replaced by uni-blau-1 and uni-blau-3.
 - **No reference to the Lernpfad export in the page's text** (2026-12-17). A video caption, for instance, gives the video's link itself („Versuch 5 im Video (Lehrportal der Universität Göttingen): youtube.com/…“), so it reads the same on the page and in the export, without telling students what the export does.
 - **A module prepares for the experiment first** (2026-12-17). Its main goal is the experiment itself: the setup, what is measured and why, the measuring strategy. Preparing the Auswertung's questions is allowed where the plan says so (the gas plan's D2), but it is not the module's purpose, and the module's text doesn't present it as one. The gas module's first version said „Das Lernmodul bereitet die Auswertung vor“.
+- **A free simulation has no helper switches** (2026-12-18). The free simulation at the end of a module (the Abschluss's or the Messstrategie's) shows the whole experiment; each helper is either always on, where it is how the experiment is read (in the gas module the isotherm and the adiabat in p-V), or left to the page that teaches it. Its controls are the experiment's own. The gas module's free simulation for Versuch 6 had seven helper switches.

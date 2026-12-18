@@ -146,6 +146,25 @@
             padding: 0.75rem 1.5rem 1.5rem;
         }
 
+        /* A module in beta: „(Beta)“ after the title, and grey where a released module has light blue
+           (the edge on top and on hover, the icon's ring). Drop the class and the span on release. */
+        .modules a.module-card.beta {
+            --card-accent: rgb(170, 173, 177);
+        }
+
+        [data-theme="dark"] .modules a.module-card.beta {
+            --card-accent: rgb(100, 116, 139);
+        }
+
+        .module-card.beta .module-card-ring {
+            stroke: var(--card-accent);
+        }
+
+        .module-card-beta {
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
         .module-card-text {
             line-height: 1.8;
         }
@@ -288,6 +307,63 @@
                             Die Bewegungsgleichungen starrer, rotierender Körper am Beispiel eines Kreisels.
                             Schritt für Schritt vom Versuchsaufbau über die Physik der Rotation bis zur Messstrategie,
                             mit einer 3D-Simulation, in der Sie die Vektoren direkt beobachten können.
+                        </p>
+                    </div>
+                </a>
+
+                <!-- one card for both: students do Versuch 5 or 6, and the module asks which (roadmaps/05-06-gas.md) -->
+                <a class="module-card beta" href="login/?next=gas" data-module="gas">
+                    <div class="module-card-head">
+                        <svg viewBox="0 0 100 100" aria-hidden="true">
+                            <circle class="module-card-ring" cx="50" cy="50" r="43" fill="none" stroke="rgb(80, 165, 210)" stroke-width="12"/>
+                            <g fill="currentColor" stroke="currentColor" stroke-linecap="round">
+                                <line x1="27" y1="36" x2="43" y2="28" stroke-width="4"/>
+                                <circle cx="27" cy="36" r="6" stroke="none"/><circle cx="43" cy="28" r="6" stroke="none"/>
+                                <line x1="58" y1="66" x2="72" y2="76" stroke-width="4"/>
+                                <circle cx="58" cy="66" r="6" stroke="none"/><circle cx="72" cy="76" r="6" stroke="none"/>
+                                <circle cx="68" cy="38" r="6.5" stroke="none"/>
+                                <circle cx="33" cy="66" r="6.5" stroke="none"/>
+                                <line x1="54" y1="45" x2="61" y2="41" stroke-width="3" opacity="0.6"/>
+                                <line x1="38" y1="56" x2="34" y2="61" stroke-width="3" opacity="0.6"/>
+                            </g>
+                        </svg>
+                        <div>
+                            <h3 class="module-card-title">Ideale Gase <span class="module-card-beta">(Beta)</span></h3>
+                            <div class="module-card-label">Versuch 5 und Versuch 6</div>
+                        </div>
+                    </div>
+                    <div class="module-card-body">
+                        <p class="module-card-text">
+                            Für beide Versuche, von denen Sie einen machen: <em>Spezifische Wärme der Luft und
+                            Gasthermometer</em> (5) und <em>Der Adiabatenexponent</em> (6). Nach gemeinsamen Grundlagen
+                            wählen Sie Ihren Versuch. Simulationen zeigen, was im Versuch unsichtbar bleibt: die Moleküle,
+                            die Temperatur des Gases und seinen Weg im <i>p</i>-<i>V</i>-Diagramm.
+                        </p>
+                    </div>
+                </a>
+
+                <a class="module-card beta" href="login/?next=diffusion" data-module="diffusion">
+                    <div class="module-card-head">
+                        <svg viewBox="0 0 100 100" aria-hidden="true">
+                            <circle class="module-card-ring" cx="50" cy="50" r="43" fill="none" stroke="rgb(80, 165, 210)" stroke-width="12"/>
+                            <g fill="currentColor">
+                                <circle cx="34" cy="28" r="5"/><circle cx="50" cy="26" r="5"/><circle cx="66" cy="28" r="5"/>
+                                <circle cx="26" cy="41" r="5"/><circle cx="42" cy="40" r="5"/><circle cx="58" cy="40" r="5"/><circle cx="74" cy="41" r="5"/>
+                                <circle cx="34" cy="54" r="4.5"/><circle cx="54" cy="55" r="4.5"/><circle cx="70" cy="56" r="4.5"/>
+                                <circle cx="44" cy="68" r="4"/><circle cx="63" cy="71" r="3.5"/>
+                                <circle cx="52" cy="80" r="3"/>
+                            </g>
+                        </svg>
+                        <div>
+                            <h3 class="module-card-title">Diffusion <span class="module-card-beta">(Beta)</span></h3>
+                            <div class="module-card-label">Versuch 8</div>
+                        </div>
+                    </div>
+                    <div class="module-card-body">
+                        <p class="module-card-text">
+                            Wie sich ein Farbstoff in Wasser ausbreitet, ganz ohne Umrühren: von der zufälligen Bewegung
+                            der einzelnen Teilchen über das Konzentrationsprofil bis zur Messung des Diffusionskoeffizienten.
+                            Wer möchte, führt am Ende den ganzen Versuch virtuell durch und wertet eigene simulierte Daten aus.
                         </p>
                     </div>
                 </a>
