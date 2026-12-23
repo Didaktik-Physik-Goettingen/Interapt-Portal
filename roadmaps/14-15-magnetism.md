@@ -21,7 +21,7 @@ Written 2026-12-10. Status: **plan, nothing built**. No timeline (Carlo, 2026-12
 | What | Source |
 |---|---|
 | **One module for both experiments**: a shared entry (fields, Hall probe), then one strand per experiment (Pohl's strands) | roadmap, section 4 |
-| Students do **one** of 14/15 (Carlo, 2026-12-10). In ExPhy II and in 2FB part 2, that experiment is a **graded protocol** (script B.7) | roadmap, section 2; script B.7 |
+| ExPhy II students do **both** 14 and 15 and choose which of the two protocols is **graded** (Carlo, 2026-12-23; corrects „one of 14/15“ of 2026-12-10). The consequences for the strands are open: D4 | roadmap, section 2; script B.7 |
 | Research question it adds: adaptivity when the choice is between two experiments, one of which is graded | roadmap, section 5 |
 | **No landing-page card** until release; reachable at `/magnetism/` and via `login/?next=magnetism` | roadmap, section 7 |
 | Never spoil the Auswertung. This matters most here: the protocol is graded | precession's rule; section 7 |
@@ -96,7 +96,7 @@ Written 2026-12-10. Status: **plan, nothing built**. No timeline (Carlo, 2026-12
 
 - In ExPhy II (B.Phy.1102.2) and in 2FB part 2 (B.Phy.2611), the Elektromagnetismus block has one graded protocol: „Magnetfeld von Spulen **oder** Para- und Diamagnetismus“.
 - It is written alone, and kept as an exam record rather than returned for correction.
-- Footnote 5 says the two lab partners can choose different experiments for grading, which suggests that both partners did both experiments. Carlo says students do only one (L1).
+- Footnote 5 says the two lab partners can choose different experiments for grading, since both do both experiments (confirmed by Carlo, 2026-12-23).
 
 
 ## 3 Learning goals and known difficulties
@@ -471,8 +471,13 @@ Pages and simulation are built in parallel (precession's experience): the texts 
   - the strand choice;
   - no decision pages or tests inside the strands;
   - the nav opens every visited page, and the test locks it while unfinished.
-- **D4 The other strand.** *Recommended:* it opens after the own strand's Anleitung, not before.
-- **D5 Recording the choice.** Settled by the design: the strand is the experiment. Does the survey need to ask too? *Recommended:* no.
+- **D4 The other strand. Open again (2026-12-23):** the plan was written for students who do one of the two experiments. They do both, so both strands are needed, and which one comes first depends on the lab schedule, not on a choice. *Recommended:*
+  - both strands open after the shared entry, in either order, with no lock on the second;
+  - `dec-experiment` asks „Welchen Versuch machen Sie als Nächstes?“ instead of „Ihr Versuch“;
+  - the strand taken first no longer shows which protocol is graded, so D5 needs the survey (or one question on the decision page).
+
+  Sections 1 (research question), 4, 5 and 8 still describe the old design and follow once this is decided.
+- **D5 Recording the choice.** Which protocol is graded: no longer visible from the strand (D4). *Recommended:* ask in the survey.
 - **D6 The cohort key for SoSe 2027. Decided (Carlo, 2026-12-10):** the WS 2026/27 key stays valid for SoSe 2027, and a new key comes for WS 2027/28. One account per student over ExPhy I and II (§8.2).
 - **D7 Survey and consent.** The t1/t2 surveys for the first cohort using the module, and the consent text, which is still open with the data protection officer.
 - **D8 The Praktikumsleitung's OK** on content for a graded experiment, before release. *Recommended:* show them §7 early, and the module before release.
@@ -481,7 +486,7 @@ Pages and simulation are built in parallel (precession's experience): the texts 
 
 ### Lab facts to collect
 
-- **L1 Who does what.** When in the semester do 14 and 15 run? Do all ExPhy II and 2FB students do exactly one of them? Footnote 5 of B.7 suggests partners do both and choose one for grading.
+- **L1 Who does what.** When in the semester do 14 and 15 run? ExPhy II students do both (Carlo, 2026-12-23). Do 2FB students too?
 - **L2 Coils** (only for realistic proportions, never shown): rough n, ℓ, R; single- or multi-layer; the Helmholtz pair's R.
 - **L3 Integrator and calibration.** The device and its display; the calibration circuit (what the 1 kΩ and 3.3 Ω do, the 2 V source); typical Q.
 - **L4 Hall probes.** The type in Versuch 14 (axial or transverse; zero adjustment); the display. The KSY44 in Versuch 15 is in the script.

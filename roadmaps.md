@@ -2,9 +2,9 @@
 
 Which experiments of the Grundpraktikum (script *Das Physikalische Praktikum*, Handbuch 2025/2026, Band I) should get a learning module, what each module's focus should be, and in which order. This is a basis for deciding, not a plan. Once an experiment is chosen, its implementation plan goes into `roadmaps/`.
 
-Written 2026-12-09 from the script (chapters 1–17) and the `design_notes.md` of the Pohl module, the precession module and the portal. Updated 2026-12-10: the either-or pairs (section 2) and the release rule (section 7).
+Written 2026-12-09 from the script (chapters 1–17) and the `design_notes.md` of the Pohl module, the precession module and the portal. Updated 2026-12-10: the either-or pairs (section 2) and the release rule (section 7). Updated 2026-12-23: the pairs corrected and extended to ExPhy II; 14 and 15 are done by everyone.
 
-**Status (2026-12-16):** detailed plans for **8 Diffusion** (`roadmaps/08-diffusion.md`), **2 Trägheitsmoment** (`roadmaps/02-inertia.md`), **14 + 15 Magnetfelder** (`roadmaps/14-15-magnetism.md`) and **5 + 6 Ideale Gase** (`roadmaps/05-06-gas.md`, 2026-12-16; built 2026-12-17 in `../interapt-gas-module/`, not released). No timelines: each module is built the way that fits it best (Carlo, 2026-12-10).
+**Status (2026-12-16):** detailed plans for **8 Diffusion** (`roadmaps/08-diffusion.md`), **2 Trägheitsmoment** (`roadmaps/02-inertia.md`), **14 + 15 Magnetfelder** (`roadmaps/14-15-magnetism.md`) and **5 + 6 Ideale Gase** (`roadmaps/05-06-gas.md`, 2026-12-16; built 2026-12-17 in `../interapt-gas-module/`, not released). For all experiments: the unit **Fehlerfortpflanzung** (`roadmaps/fehlerfortpflanzung.md`, 2026-12-23, plan). No timelines: each module is built the way that fits it best (Carlo, 2026-12-10).
 
 **Lab data:** rough values from real runs of the experiments are in `experimental/<module>.md` (so far `inertia.md`, `precession.md`). Students measured them, so they give orders of magnitude for simulations and examples, not definitive values (Carlo, 2026-12-10). They never appear in a module, because they are Auswertung results.
 
@@ -25,9 +25,14 @@ Both modules answer the question „what can the module do that the script can't
 2. **What's at stake in the lab.** Procedures that can't be repeated (one mistake costs the day), safety, instrument handling that eats lab time, graded protocols.
 3. **Reuse.** The framework (tracking, glossary, marks, effort rating, report, login) comes with every module, so the cost is mostly in the content and the simulations. Pohl's canvas oscillators and the precession Unity project can each serve several experiments.
 4. **A research question of its own.** INTERAPT compares ways of learning. A new module helps the research most if it tests something the two existing ones don't (section 5).
-5. **Which course uses it.** Experiments 1–10 (Mechanik, Thermodynamik, B.Phy.1101) run with ExPhy I in the winter semester, and 11–17 (Elektromagnetismus, B.Phy.1102) with ExPhy II in the summer semester. 2FB students take a subset (the landing page lists 2, 3, 4, 5 and 7).
-6. **Reach: four either-or pairs.** Students do only one experiment of each pair **1/2, 5/6, 7/8 and 14/15** (Carlo, 2026-12-10). A module for one experiment of a pair therefore reaches only the students who pick that experiment, roughly half the cohort. The 2FB subset on the landing page has 2, 5 and 7 and none of 1, 6 and 8, so a module for 1, 6 or 8 reaches ExPhy I students only. Two consequences:
-   - **A pair module** (shared entry, then one strand per experiment, as planned for 14 + 15) reaches everyone and makes the choice part of the adaptivity design. It fits where the two experiments share physics to start from (14/15: fields and the Hall probe; 5/6: heat capacity and degrees of freedom; 1/2: the torsion oscillator). It doesn't fit 7/8, which share little.
+5. **Which course uses it.** Experiments 1–8 (B.Phy.1101) run with ExPhy I in the winter semester, and 9–17 (B.Phy.1102) with ExPhy II in the summer semester (9 and 10 corrected from ExPhy I, Carlo, 2026-12-23). 2FB students take a subset (the landing page lists 2, 3, 4, 5 and 7).
+6. **Reach: six either-or pairs** (Carlo, 2026-12-23; replaces the list of 2026-12-10). Each lab group does only one experiment of each pair:
+   - **ExPhy I: 1/2, 5/6, 7/8.** Everyone does 3 and 4, so five experiments in all.
+   - **ExPhy II: 9/10, 11/12, 16/17.** Everyone does 14 and 15, and 13 (which has no partner), so six in all. Both totals match the script (section B.9).
+   - **14/15 is not an either-or pair:** every group does both, and each student chooses which of the two protocols is graded (script, section B.7).
+
+   A module for one experiment of a pair reaches only the groups that do it, roughly half the cohort. The 2FB subset on the landing page has 2, 5 and 7 and none of 1, 6 and 8, so a module for 1, 6 or 8 reaches ExPhy I students only. Two consequences:
+   - **A pair module** (shared entry, then one strand per experiment, as built for 5 + 6) reaches everyone and makes the choice part of the adaptivity design. It fits where the two experiments share physics to start from (5/6: heat capacity and degrees of freedom; 1/2: the torsion oscillator; 11/12: electrostatics; 16/17: phasors and AC circuits). It doesn't fit 7/8, which share little. The module for 14 + 15 has the same structure, but its students need both strands.
    - **Self-selection.** Where only one experiment of a pair has a module, students may pick it *because* of the module, or avoid it. Students who pick it are then a selected group, not a random half; the analysis has to allow for that, and the data have to show which experiment of the pair the student does (in the module or in the survey; for 8 see `roadmaps/08-diffusion.md`, D5).
 
 
@@ -53,7 +58,7 @@ Effort: **S** mostly reuse, **M** a new 2D simulation or a substantial new inter
 | 16 | Wechselstromwiderstände | phasor animation, virtual oscilloscope | phasors; resonance as in Pohl | Pohl's driven oscillator | M | wave 2 |
 | 17 | Transformator | interactive circuit, phasors and Lissajous figures | load and phase; switching safely | phasors of 16, oscilloscope | M | wave 3 |
 
-Either-or pairs (students do one of the two): **1/2, 5/6, 7/8, 14/15** (section 2, criterion 6).
+Either-or pairs (each group does one of the two): **1/2, 5/6, 7/8** in ExPhy I and **9/10, 11/12, 16/17** in ExPhy II. 14 and 15 are both done by everyone; students choose which one is graded (section 2, criterion 6).
 
 
 ## 4 Per experiment
@@ -128,6 +133,7 @@ Either-or pairs (students do one of the two): **1/2, 5/6, 7/8, 14/15** (section 
 - **What is hard in 11.** Image charges. The field of a sphere in front of a grounded plate is computed as the field of the sphere plus a mirrored opposite charge. Students accept this without seeing why it is allowed (the plate is an equipotential). Also hard: what the field meter measures, why the loading sphere is turned back to 0 V (the script asks), and the log-log plot that gives the exponent.
 - **What is hard in 12.** The force as the gradient of the energy, with a sign trap between constant charge and constant voltage (at constant U the source does work). The purpose of the guard ring (a homogeneous field without edge effects). The linearisation d(U) at constant F, with the zero offset Δ from the intercept.
 - **Focus.** A 2D simulation of field lines and equipotentials: the charged sphere in front of the plate, switchable to the image-charge picture, which is identical in the half-space; a capacitor with and without a guard ring.
+- **Pair.** Students do 11 or 12, so a joint module reaches everyone and one for 11 alone about half.
 - **Verdict.** Wave 3, if at all: one „Elektrostatik“ module for both experiments. The image-charge simulation is worth having but small, and text covers the rest well.
 
 ### 13 Messung großer Widerstände
@@ -139,7 +145,7 @@ Either-or pairs (students do one of the two): **1/2, 5/6, 7/8, 14/15** (section 
 
 ### 14 Magnetfeld von Spulen, 15 Dia- und Paramagnetismus
 
-These two belong together: students do only one of them, and in ExPhy II and in 2FB it is their graded protocol (script, section B.7).
+These two belong together: in ExPhy II every group does both, and each student chooses which of the two protocols is graded (Carlo, 2026-12-23; script, section B.7). 2FB has the same choice of graded protocol.
 
 - **What is hard in 14.**
   - The field of a finite coil (Gl. 14.2), built up by superposing Biot-Savart contributions.
@@ -166,7 +172,8 @@ These two belong together: students do only one of them, and in ExPhy II and in 
 - **Focus.** Rotating phasors with their projections as sine curves, linked to the resonance and phase curves. A virtual oscilloscope on the series circuit, where students try all four connections.
 - **Why a module.** It is Pohl's driven oscillator in electric form, with the same resonance and phase curves. Students who did Pohl in the winter can build on it, and the module can say so explicitly. The current corresponds to the wheel's angular velocity, not to its angle, which is why its phase runs from +90° to −90° instead of from 0 to π.
 - **Reuse.** Pohl's driven simulation and its theory strand; the shared oscilloscope.
-- **Verdict.** Wave 2. Or wave 1 in place of 14 and 15, if a cheaper ExPhy II module is wanted.
+- **Pair with 17.** Students do 16 or 17, so a module for 16 alone reaches about half of ExPhy II. Phasors and the oscilloscope could be the shared entry, with 17 added later as the second strand.
+- **Verdict.** Wave 2. Or wave 1 in place of 14 and 15, if a cheaper ExPhy II module is wanted (at half the reach).
 
 ### 17 Der Transformator
 
@@ -184,11 +191,11 @@ These two belong together: students do only one of them, and in ExPhy II and in 
 
 | Module | Focus | Research question it adds to Pohl and precession |
 |---|---|---|
-| 14 + 15 Magnetfelder | 3D fields, Hall effect, one strand per experiment | adaptivity when the choice is between two experiments, one of which is graded |
+| 14 + 15 Magnetfelder | 3D fields, Hall effect, one strand per experiment | adaptivity when students do both experiments and choose which one is graded |
 | 2 Trägheitsmoment | 3D simulation (reuses the Unity project) | does a 3D tool carry over to a second topic; do linked modules (2 → 3 → 4) help (for those who pick 2)? |
 | 8 Diffusion | linked views, virtual run of the measurement | does rehearsing the procedure help preparation, beyond understanding the concepts? (only those who pick 8: self-selection) |
 
-**Waves are priorities, not a schedule.** Each module is built the way that fits it best (Carlo, 2026-12-10). **14 + 15** has the most at stake (graded protocol) and continues Pohl's adaptivity design. **16** is the cheaper ExPhy II alternative, because it reuses Pohl almost directly. **2** reuses much of the precession simulation. **8** adds the virtual run.
+**Waves are priorities, not a schedule.** Each module is built the way that fits it best (Carlo, 2026-12-10). **14 + 15** has the most at stake (graded protocol), reaches every ExPhy II student in both strands, and continues Pohl's adaptivity design. **16** is the cheaper ExPhy II alternative, because it reuses Pohl almost directly. **2** reuses much of the precession simulation. **8** adds the virtual run.
 
 ### Wave 2
 
@@ -214,6 +221,7 @@ Several needs recur across experiments. Building them once is cheaper than build
 - **Virtual oscilloscope** (13, 16, 17): timebase, trigger including single shot, x-t and x-y mode, 10× probe, input resistance, common ground.
 - **Hall probe and current integrator** (13, 14, 15).
 - **Linearisation** (5, 7, 8, 9, 10, 11, 14, 16): semi-log, log-log and Arrhenius plots, linearising before fitting. Chapters H and I of the script (Diagramme, Fehlerrechnung) are needed by every experiment. A module for the GdE course would be a separate decision and is outside this roadmap.
+- **Fehlerfortpflanzung** (all experiments; Carlo, 2026-12-23): a short unit of its own at `/fehler/`, opened in a new tab from the modules, and in a section of its own above the experiments on the landing pages. Pohl gets no link; Präzession after the running cohort. Plan: `roadmaps/fehlerfortpflanzung.md`.
 
 
 ## 7 Release: new modules stay off the landing pages
@@ -232,7 +240,7 @@ Releasing a module is then one step: the card in `index.html` and `modul` in `in
 
 ## 8 Open questions for the decision
 
-- **Course assignment.** B.Sc. students do a subset of the 17 experiments, and the landing page so far only lists 1–8 (ExPhy I, plus the 2FB subset). Which of 11–17 do ExPhy II and 2FB students actually do, and when in the semester?
+- **Course assignment.** B.Sc. students do a subset of the 17 experiments, and the landing page so far only lists 1–8 (ExPhy I, plus the 2FB subset). ExPhy II is settled (section 2, criterion 6). Which of 9–17 do 2FB students actually do, and when in the semester do the experiments run?
 - **Surveys and consent.** Each module in use needs its survey (t1 and t2) and the consent text. The consent text is still open with the data protection officer (portal `design_notes.md`, section 6).
 - **Capacity.** The 3D parts (2, 14) need someone for the Unity project. Everything else is Angular and canvas work like Pohl's.
 - **Research design.** Which hypothesis each new module is meant to test (section 5), so that its structure (strands, decision pages, tests, a virtual run) follows from that hypothesis rather than from habit.
@@ -247,3 +255,4 @@ Carlo's standing rules from reviewing the modules; a new module's plan takes the
 - **No reference to the Lernpfad export in the page's text** (2026-12-17). A video caption, for instance, gives the video's link itself („Versuch 5 im Video (Lehrportal der Universität Göttingen): youtube.com/…“), so it reads the same on the page and in the export, without telling students what the export does.
 - **A module prepares for the experiment first** (2026-12-17). Its main goal is the experiment itself: the setup, what is measured and why, the measuring strategy. Preparing the Auswertung's questions is allowed where the plan says so (the gas plan's D2), but it is not the module's purpose, and the module's text doesn't present it as one. The gas module's first version said „Das Lernmodul bereitet die Auswertung vor“.
 - **A free simulation has no helper switches** (2026-12-18). The free simulation at the end of a module (the Abschluss's or the Messstrategie's) shows the whole experiment; each helper is either always on, where it is how the experiment is read (in the gas module the isotherm and the adiabat in p-V), or left to the page that teaches it. Its controls are the experiment's own. The gas module's free simulation for Versuch 6 had seven helper switches.
+- **Every new module links to the unit „Fehlerfortpflanzung“** (2026-12-23). Pohl is the exception. The Messstrategie has a short block „Welche Größe bestimmt den Fehler?“ on the experiment's own formula, below it the offer of the unit in the style of the optional simulations (`.optional-offer`), opening in a **new tab**, and the glossary has the entry „Fehlerfortpflanzung“. Details: `roadmaps/fehlerfortpflanzung.md`, sections 2 and 4.
