@@ -146,17 +146,24 @@
             padding: 0.75rem 1.5rem 1.5rem;
         }
 
-        /* A module in beta: „(Beta)“ after the title, and grey where a released module has light blue
-           (the edge on top and on hover, the icon's ring). Drop the class and the span on release. */
-        .modules a.module-card.beta {
+        /* The colour says what a card is, the dashed edge and „(Beta)“ after the title say that it's in beta:
+           .basics  a unit for all experiments, under „Grundlagen“: grey where an experiment has light blue (the edge on
+                    top and on hover, the icon's ring), in beta and after.
+           .beta    in beta, for both kinds: the top edge dashed. On release, drop this class and the span.
+           :where() keeps the dashed edge below the designs' own borders (Classic has none). */
+        .modules a.module-card:where(.beta) {
+            border-top-style: dashed;
+        }
+
+        .modules a.module-card.basics {
             --card-accent: rgb(170, 173, 177);
         }
 
-        [data-theme="dark"] .modules a.module-card.beta {
+        [data-theme="dark"] .modules a.module-card.basics {
             --card-accent: rgb(100, 116, 139);
         }
 
-        .module-card.beta .module-card-ring {
+        .module-card.basics .module-card-ring {
             stroke: var(--card-accent);
         }
 
@@ -167,6 +174,21 @@
 
         .module-card-text {
             line-height: 1.8;
+        }
+
+        /* .basics is compact: the sentence beside the icon, no body, so the first experiment stays in view.
+           :where() keeps these rules below the designs' own (Classic has no padding). */
+        :where(.basics) .module-card-head {
+            padding: 1rem 1.5rem;
+        }
+
+        :where(.basics) .module-card-title {
+            font-size: 1.2rem;
+        }
+
+        :where(.basics) .module-card-text {
+            margin-top: 0.15rem;
+            line-height: 1.6;
         }
 
         .modules-note {
@@ -262,7 +284,30 @@
                 </div>
             </details>
 
-            <h2>Lernmodule</h2>
+            <!-- units for all experiments, not experiments themselves (roadmaps/fehlerfortpflanzung.md, section 2.3) -->
+            <h2>Grundlagen</h2>
+
+            <div class="modules">
+                <a class="module-card basics beta" href="login/?next=fehler" data-module="fehler">
+                    <div class="module-card-head">
+                        <svg viewBox="0 0 100 100" aria-hidden="true">
+                            <circle class="module-card-ring" cx="50" cy="50" r="43" fill="none" stroke="rgb(80, 165, 210)" stroke-width="12"/>
+                            <path d="M24 70 C42 68 58 54 74 28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+                            <path d="M54 35 V73 M45 35 H63 M45 73 H63" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+                            <circle cx="54" cy="54" r="7.5" fill="currentColor"/>
+                        </svg>
+                        <div>
+                            <h3 class="module-card-title">Fehlerfortpflanzung <span class="module-card-beta">(Beta)</span></h3>
+                            <p class="module-card-text">
+                                Wie groß ist der Fehler Ihres Ergebnisses, und welche Messgröße bestimmt ihn?
+                                Eine kurze Lerneinheit für alle Versuche.
+                            </p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <h2>Versuche</h2>
 
             <div class="modules">
                 <a class="module-card" href="login/?next=pohl" data-module="pohl">
@@ -315,7 +360,7 @@
                 <a class="module-card beta" href="login/?next=gas" data-module="gas">
                     <div class="module-card-head">
                         <svg viewBox="0 0 100 100" aria-hidden="true">
-                            <circle class="module-card-ring" cx="50" cy="50" r="43" fill="none" stroke="rgb(80, 165, 210)" stroke-width="12"/>
+                            <circle cx="50" cy="50" r="43" fill="none" stroke="rgb(80, 165, 210)" stroke-width="12"/>
                             <g fill="currentColor" stroke="currentColor" stroke-linecap="round">
                                 <line x1="27" y1="36" x2="43" y2="28" stroke-width="4"/>
                                 <circle cx="27" cy="36" r="6" stroke="none"/><circle cx="43" cy="28" r="6" stroke="none"/>
@@ -345,7 +390,7 @@
                 <a class="module-card beta" href="login/?next=diffusion" data-module="diffusion">
                     <div class="module-card-head">
                         <svg viewBox="0 0 100 100" aria-hidden="true">
-                            <circle class="module-card-ring" cx="50" cy="50" r="43" fill="none" stroke="rgb(80, 165, 210)" stroke-width="12"/>
+                            <circle cx="50" cy="50" r="43" fill="none" stroke="rgb(80, 165, 210)" stroke-width="12"/>
                             <g fill="currentColor">
                                 <circle cx="34" cy="28" r="5"/><circle cx="50" cy="26" r="5"/><circle cx="66" cy="28" r="5"/>
                                 <circle cx="26" cy="41" r="5"/><circle cx="42" cy="40" r="5"/><circle cx="58" cy="40" r="5"/><circle cx="74" cy="41" r="5"/>

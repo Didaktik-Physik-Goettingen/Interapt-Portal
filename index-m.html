@@ -94,6 +94,10 @@
   .modul-link.beta { color: var(--blau); background: #fff; border-color: #92969b; }
   .modul-link.beta:hover { color: var(--blau); background: #f5f6f8; border-color: var(--blau); }
 
+  /* Grundlagen: für alle Versuche und beide Praktika, darum über dem Verzeichnis und außerhalb der Auswahl links. */
+  .grundlagen { grid-column: 2; }
+  .grundlagen .karte { grid-template-columns: minmax(0, 1fr) 168px; padding-block: 18px; }
+
   /* Links und Bildnachweis aus der bisherigen Fassung. */
   footer { background: var(--blau); color: #fff; }
   .fuss-innen { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 28px 64px; padding-block: 34px 28px; }
@@ -113,12 +117,14 @@
     .karte { grid-template-columns: 100px minmax(0, 1fr); gap: 10px 20px; }
     .bild { grid-row: 1 / 3; align-self: start; width: 100px; height: 90px; }
     .modul-link, .modul-status { grid-column: 2; justify-self: start; }
+    .grundlagen .modul-link { justify-self: end; }
   }
   @media (max-width: 760px) {
     .breite { width: calc(100% - 40px); }
     .logo img { width: 250px; }
     .einstieg { padding-block: 29px 28px; }
     .portal { grid-template-columns: 1fr; gap: 26px; }
+    .grundlagen { grid-column: 1; }
     .praktikum { padding-top: 0; }
     .praktikum h2 { margin-left: 0; margin-bottom: 10px; }
     .filter { grid-template-columns: 1fr 1fr; gap: 0; border-bottom: 1px solid #c7cdd5; }
@@ -145,6 +151,8 @@
     .karte h3 { font-size: 1rem; }
     .thema { font-size: 1rem; line-height: 1.55; }
     .modul-link, .modul-status { grid-column: 2; justify-self: start; }
+    .grundlagen .karte { grid-template-columns: minmax(0, 1fr); }
+    .grundlagen .modul-link { grid-column: 1; justify-self: start; }
     main { padding-bottom: 36px; }
     .fuss-innen { padding-block: 28px 24px; gap: 22px; }
     footer nav { gap: 10px 24px; }
@@ -211,6 +219,19 @@
   </section>
 
   <div class="portal">
+    <section class="grundlagen" aria-labelledby="grundlagen-titel">
+      <div class="listenkopf">
+        <h2 id="grundlagen-titel">Grundlagen</h2>
+      </div>
+      <article class="karte online">
+        <div class="inhalt">
+          <h3>Fehlerfortpflanzung</h3>
+          <p class="thema">Wie groß ist der Fehler Ihres Ergebnisses, und welche Messgröße bestimmt ihn? Eine kurze Lerneinheit für alle Versuche.</p>
+        </div>
+        <!-- Beta: bei der Freigabe die Klasse „beta“ entfernen und „Zum Lernmodul“ schreiben, auch im aria-label -->
+        <a class="modul-link beta" href="login/?next=fehler" data-modul="fehler" aria-label="Lernmodul (Beta): Fehlerfortpflanzung">Lernmodul (Beta)</a>
+      </article>
+    </section>
     <aside class="praktikum" aria-labelledby="praktikum-titel">
       <h2 id="praktikum-titel">Praktikum</h2>
       <nav class="filter" id="filter" aria-label="Praktikum auswählen"></nav>

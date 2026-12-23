@@ -2,7 +2,9 @@
 
 The implementation plan for a short unit on Gaussian error propagation, for all experiments, written so that a new session can pick it up. It belongs to no experiment, so it is not in the overview of `../roadmaps.md`.
 
-Written 2026-12-23. Status: **plan, nothing built**. No timeline. The access is settled (section 1); the next step is phase 1 (section 8). Section 10 holds the one open point.
+Written 2026-12-23. No timeline.
+
+**Status (2026-12-23): phases 1–3 and 6 built; the unit is live at `/fehler/`; its section on both landing pages is built (phase 5), released as beta. Still to do in phase 5: leave `fehler` out in `engagement.py`.** The unit is in `../../interapt-fehler-module/` (its `design_notes.md` lists what was decided while building). Next: O1 (section 10). One deviation: the Trägheitsmoment block names Gl. 2.8 without printing it, since that module's spoiler rule 3 (and a test) keeps the formula out.
 
 **Why.** Student feedback named „Gaußsche Fehlerfortpflanzung“ as a difficulty and asked for an explanation in the modules. The script (chapter I) derives the general law (I.27) but spells out only two special cases, the sum (I.28) and the product (I.29). Most formulas students evaluate contain **powers** (T², d⁴), and the script gives no rule for them. The modules cover the topic in one place only: the zero ϑ₀ = −a/b in the gas module (W2 2/3).
 
@@ -80,7 +82,8 @@ Two sections with a headline each, the unit first:
 - **`index.html`** (CVC, Classic, Barbie, Vibe): the headline „Lernmodule“ becomes these two. The card is a normal `a.module-card` with `data-module="fehler"`, so the login script handles it without a change; the compact form is one extra class.
 - **`index-m.html`**: the section goes above `.listenkopf`, outside the Praktikum filter, so it shows for both Praktika and isn't counted in „8 Versuche“. The list there already has a headline of its own (the Praktikum's name), which stays. The link needs `data-modul="fehler"` and the class `modul-link`, so that the login script rewrites its address.
 - Not logged in, it leads through `login/?next=fehler`, like every card. It opens in the same tab: there is no work in progress to keep open.
-- **Only at release** (roadmap, section 7); the new headlines come with it. As a beta it follows the beta rule there.
+- **Built 2026-12-23, as beta**, in both files. On `index.html` the card's classes are `basics beta`, on `index-m.html` the section is `.grundlagen`.
+- **The colour** (Carlo, 2026-12-23): grey stands for „Grundlagen“, in beta and after (class `basics`). Versuche are light blue. A beta of either kind has a dashed top edge (class `beta`) and „(Beta)“ after the title. M has no such colours: its section and the button say the same.
 
 ### 2.4 Who arrives how
 

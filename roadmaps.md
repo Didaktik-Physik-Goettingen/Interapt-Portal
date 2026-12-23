@@ -235,7 +235,7 @@ Decided by Carlo, 2026-12-10: the course has started, and modules under construc
 
 Releasing a module is then one step: the card in `index.html` and `modul` in `index-m.html`.
 
-**Beta (Carlo, 2026-12-18).** A module that works but is still being revised can be released as beta: on `index.html` its card has the class `beta` and „(Beta)“ after the title (grey instead of light blue for the edge and the icon's ring); on `index-m.html` its Versuch has `beta: true` (button „Lernmodul (Beta)“, white with a grey edge instead of filled navy). The full release later drops both. Diffusion (8) and Ideale Gase (5 and 6: one card on `index.html` labelled „Versuch 5 und Versuch 6“, both Versuche on `index-m.html`) went out as beta on 2026-12-18.
+**Beta (Carlo, 2026-12-18).** A module that works but is still being revised can be released as beta: on `index.html` its card has the class `beta` and „(Beta)“ after the title (the top edge is dashed; grey is reserved for „Grundlagen“ since 2026-12-23); on `index-m.html` its Versuch has `beta: true` (button „Lernmodul (Beta)“, white with a grey edge instead of filled navy). The full release later drops both. Diffusion (8) and Ideale Gase (5 and 6: one card on `index.html` labelled „Versuch 5 und Versuch 6“, both Versuche on `index-m.html`) went out as beta on 2026-12-18. The unit **Fehlerfortpflanzung** follows as beta (2026-12-23) under „Grundlagen“; its card is grey for good through its own class `basics`, and has `beta` as well until its release (in M: `beta` on the button).
 
 
 ## 8 Open questions for the decision
