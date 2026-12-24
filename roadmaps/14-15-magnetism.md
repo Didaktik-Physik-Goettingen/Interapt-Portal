@@ -139,7 +139,7 @@ Written 2026-12-10. Status: **plan, nothing built**. No timeline (Carlo, 2026-12
 | Decision | Why |
 |---|---|
 | **Built from a copy of the Pohl module, plus precession's Unity embedding** (`SimEmbed`, `SimPanel`, `SimGateService`, `tools/fetch-sim.sh`, `sim.version`, the `public/sim` mapping in `angular.json`) | Pohl is the only module with strands, decision pages and tests. Precession is the only one that embeds Unity. The design changes are already in both (they are kept in sync). |
-| **Start page → shared entry → decision page „Ihr Versuch“ → one strand → Anleitung** | The choice students make anyway becomes the module's adaptivity. The strand chosen is stored with the visits (the `path` and `flow` parameters, as Pohl stores its strand), so the data show which experiment a student does. For this pair, that settles the question the roadmap raises in criterion 6. |
+| **Start page → shared entry → decision page „Ihr Versuch“ → one strand → Abschluss** | The choice students make anyway becomes the module's adaptivity. The strand chosen is stored with the visits (the `path` and `flow` parameters, as Pohl stores its strand), so the data show which experiment a student does. For this pair, that settles the question the roadmap raises in criterion 6. |
 | **One decision page with a test shortcut before the shared entry** (D3) | Fields and the Hall effect come in the ExPhy II lecture first. Students who know them can take a short test (Pohl: 80 %, single submission) and go straight to the choice. This continues Pohl's adaptivity research at small cost: one decision page and one test. |
 | **No decision pages or tests inside the strands** (D3) | Each strand is short, and the strand choice is the main adaptivity. |
 | **The nav opens every visited page, as in precession** (D3) | Pohl's stricter rule exists because of its tests and decision pages inside the strands. Here only the entry test needs the lock (Pohl's `StudyAidsLock` while it is unfinished). |
@@ -147,7 +147,7 @@ Written 2026-12-10. Status: **plan, nothing built**. No timeline (Carlo, 2026-12
 | **One Unity simulation with four setups** (`bench`, `hall`, `magnet`, `moments`), chosen by the page's preset, as precession's sim has `lab` and `top` | One build, one release, one `sim.version`, one bridge. The setups share the stage, camera, arrows and look. |
 | **Plots are drawn inside the simulation** (a graph panel in the scene, as on a lab screen) | No drawing code on the page. The plot stays next to what it shows, in the sim's one light look, and the page keeps only controls, readouts and text (precession's rule). |
 | **Reading a slope off a curve (M4 2/3) gets figures, not a simulation** | It is a 2D skill on paper. A generated figure with a tangent and image questions does it, and the page uses no canvas. |
-| **The other strand opens after the own strand's Anleitung** (D4) | Students may want to see the other experiment (a partner chose it, or interest). This costs nothing, and the visits show who looks. Before the own strand is done it stays closed, so the choice means something for the research. |
+| **The other strand opens after the own strand's Abschluss** (D4) | Students may want to see the other experiment (a partner chose it, or interest). This costs nothing, and the visits show who looks. Before the own strand is done it stays closed, so the choice means something for the research. |
 | **Generic apparatus in every simulation**: coil data, pole-shoe geometry and samples differ from the lab's | The theory curves for the lab's coils are Auswertung 2 and 3; the forces and χ of the lab's samples are Auswertung 4 and 5. The protocol is graded (section 7). |
 | **The Praktikumsleitung sees the content before release** (D8) | A learning aid for a graded protocol should have their OK on the spoiler line. |
 | **Colours mean quantities** | B field lines and arrows get one colour; the Hall probe's carriers (electrons, holes) one each; force arrows another; dia and para samples a colour pair. Kept the same in every simulation and figure. |
@@ -169,19 +169,19 @@ Strand letters: **S** shared, **C** coils (14), **M** matter (15). Routes are un
 | C | 3 ★ | `c3-helmholtz` | Helmholtz-Spulen | (1/2) Zwei Spulen · (2/2) Warum der Abstand R? | `sim-helmholtz` |
 | C | 4 ★ | `c4-induction` | Induktionsspule und Stromintegrator | (1/3) Induktionsstoß · (2/3) Der Stromintegrator · (3/3) Kalibrieren | `sim-integrator` |
 | C | ⏱ | `c5-measurement` | Messstrategie 14 | (1/2) Ablauf · (2/2) Freie Simulation | `free-coils` |
-| C | — | `target/tar-coils` | Anleitung 14 | (1/2) Offene Stellen · (2/2) Lernpfad, report | — |
+| C | — | `target/tar-coils` | Abschluss 14 | (1/2) Offene Stellen · (2/2) Lernpfad, report | — |
 | M | 1 | `m1-setup` | Versuchsaufbau 15 | (1/2) Einführung · (2/2) Komponenten | — |
 | M | 2 ★ | `m2-matter` | Materie im Magnetfeld | (1/3) Magnetisierung und Suszeptibilität · (2/3) Diamagnetismus · (3/3) Paramagnetismus | `sim-moments` |
 | M | 3 ★ | `m3-force` | Die Kraft im inhomogenen Feld | (1/3) Energie und Kraft · (2/3) Die Polschuhe · (3/3) Dia oder para? | `sim-force` |
 | M | 4 ★ | `m4-method` | Vom Messwert zur Suszeptibilität | (1/3) Die Waage · (2/3) Steigungen aus einer Kurve · (3/3) Suszeptibilitäten umrechnen | — (figures) |
 | M | ⏱ | `m5-measurement` | Messstrategie 15 | (1/2) Ablauf · (2/2) Freie Simulation | `free-matter` |
-| M | — | `target/tar-matter` | Anleitung 15 | (1/2) Offene Stellen · (2/2) Lernpfad, report | — |
+| M | — | `target/tar-matter` | Abschluss 15 | (1/2) Offene Stellen · (2/2) Lernpfad, report | — |
 
 Ratings: S1 and S2 as one unit (asked at the end of S2), C2, C3, C4, M2, M3, M4. Not rated: setup pages, Messstrategie, simulations, the test (Pohl's rule).
 
 Size: shared 6 sub-pages; strand C 12; strand M 12. A student sees about 18–20 sub-pages, plus the test route if taken. About 40 retryable questions over all, 5 test questions, about 18 glossary terms.
 
-The target pages are called **Anleitung** here, as in Pohl, but hold only Offene Stellen, the Lernpfad and the report: no guides, since none are planned (D9).
+The target pages are called **Abschluss** (Carlo, 2026-12-24), as in every module but Pohl: they hold only Offene Stellen, the Lernpfad and the report, no guides, since none are planned (D9).
 
 ### Content per page (short; the targets of the simulations are in section 6.3)
 
@@ -251,7 +251,7 @@ The target pages are called **Anleitung** here, as in Pohl, but hold only Offene
   - The order, readjusting 1.2 A, B(h) in steps of at most 5 mm, the three readings of h, handling the samples by their holder.
   - The four currents.
 - **M5 (2/2) Freie Simulation.** `free-matter`: generic magnet, Hall probe on a height drive, generic samples on a balance.
-- **Anleitung (both):** as in Pohl and precession: (1/2) Offene Stellen, (2/2) Lernpfad and report.
+- **Abschluss (both):** as in precession and the gas module: (1/2) Offene Stellen, (2/2) Lernpfad and report.
 
 
 ## 6 Simulation (Unity: `Assets/Magnetism/` in `interapt-unity-simulations`)
@@ -390,6 +390,11 @@ The working agreement of the Unity repo applies: Claude writes the code, and Car
   - the deploy step that fetches the sim (precession's README).
 - **Strip:** Pohl's content (E and T strands, its six canvas simulations and their specs, tests, target pages with guides, optional pages, glossary terms, figures).
 - **Nav:** precession's rule (every visited page opens) inside the strands. The test lock stays for the entry test (D3).
+- **Nav rows: as the gas module has them** (Carlo, 2026-12-24; its `design_notes.md`, section 2, and `shared/nav-bar/segments.ts`). Section 5's table lists the routes, not the rows:
+  - a decision page has no row of its own but counts towards the chapter it leads to (Pohl's rule);
+  - chapter 1 is „Einstieg: Grundlagen“, whose row opens `dec-s-basics`; S1, S2 and the test are its sub-chapters, listed only while a page of the entry is open;
+  - `dec-experiment` is row 2 until an experiment is chosen; then the strand takes its place, numbered from 2, its labels without „14“/„15“ (the strand's name above them says it).
+  - **Depends on D4:** the gas module can drop the row after the choice because a student has one strand of their own there. If both strands are open from the start, students need a way to switch at any time: keep the row for `dec-experiment`, or make the strand's name link to it.
 - **Change:**
   - `MODULE_NAME = 'magnetism'`, `STORAGE_PREFIX = 'magnetism:'`;
   - `MODULE_TITLE`, `<title>`;
@@ -450,7 +455,7 @@ Pages and simulation are built in parallel (precession's experience): the texts 
 | Phase | Work | Done when |
 |---|---|---|
 | 0 Decisions and facts | D2–D10; L1–L8; the Praktikumsleitung asked (D8) | section 12 filled in |
-| 1 Scaffold, both repos | the module (§8.1, §8.2) at :4204 with strands and decision pages; in Unity `Assets/Magnetism/` with an empty scene, the bridge, the template and the build profile; one placeholder preset embedded end to end | login → entry → choice → a page with the embedded (empty) sim → Anleitung |
+| 1 Scaffold, both repos | the module (§8.1, §8.2) at :4204 with strands and decision pages; in Unity `Assets/Magnetism/` with an empty scene, the bridge, the template and the build profile; one placeholder preset embedded end to end | login → entry → choice → a page with the embedded (empty) sim → Abschluss |
 | 2 Physics | `MagnetismPhysics` with the tests of §6.2 | tests green with `dotnet` |
 | 3 `bench` | coils loop by loop, 3D field lines, the carriage with the probe, the graph panel, the integrator; presets `sim-loop`, `sim-coil`, `sim-helmholtz`, `sim-integrator`, `free-coils` | Carlo accepts each step's screenshots |
 | 4 `hall`, `magnet`, `moments` | the slab and its carriers; the electromagnet, sample, balance; the atomic moments; presets `sim-hall`, `sim-force`, `sim-moments`, `free-matter` | Carlo accepts |
@@ -481,7 +486,7 @@ Pages and simulation are built in parallel (precession's experience): the texts 
 - **D6 The cohort key for SoSe 2027. Decided (Carlo, 2026-12-10):** the WS 2026/27 key stays valid for SoSe 2027, and a new key comes for WS 2027/28. One account per student over ExPhy I and II (§8.2).
 - **D7 Survey and consent.** The t1/t2 surveys for the first cohort using the module, and the consent text, which is still open with the data protection officer.
 - **D8 The Praktikumsleitung's OK** on content for a graded experiment, before release. *Recommended:* show them §7 early, and the module before release.
-- **D9 Guides on the Anleitung pages.** *Recommended:* none, as in precession. Offene Stellen and the Lernpfad only.
+- **D9 Guides on the target pages.** *Recommended:* none, as in precession. Offene Stellen and the Lernpfad only.
 - **D10 Names:** repository `interapt-magnetism-module`, route `/magnetism/`, `MODULE_NAME` `magnetism`, title „Magnetfelder“.
 
 ### Lab facts to collect
