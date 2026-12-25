@@ -129,7 +129,7 @@ header {
     gap: 0.5rem;
 }
 
-/* a fixed width that fits the shown CVC or M, whatever the longest option (the open list shows every name in full);
+/* a fixed width that fits the shown CVC or Uni, whatever the longest option (the open list shows every name in full);
    Classic reverts it to the browser's own select */
 .design-select {
     width: 3.75rem;
@@ -176,12 +176,12 @@ header {
     cursor: not-allowed;
 }
 
-/* parts of the page that only one design shows (the M header's logo and breadcrumb, CVC's stripes) */
+/* parts of the page that only one design shows (Uni's logo and breadcrumb, CVC's stripes) */
 .for-m {
     display: none;
 }
 
-/* groups M's project name with the controls; no box of its own in CVC */
+/* groups Uni's project name with the controls; no box of its own in CVC */
 .header-end {
     display: contents;
 }

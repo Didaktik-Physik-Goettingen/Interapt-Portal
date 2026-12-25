@@ -7,47 +7,87 @@
 <title>INTERAPT – Lernmodule zum Physikalischen Praktikum</title>
 <meta name="description" content="Interaktive und adaptive Lernmodule zum Physikalischen Praktikum der Universität Göttingen für Experimentalphysik I und Lehramt / Zwei-Fächer-Bachelor.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='43' fill='none' stroke='rgb(80,165,210)' stroke-width='12'/%3E%3Cellipse cx='50' cy='50' rx='29' ry='11' fill='none' stroke='white' stroke-width='7' transform='rotate(45 50 50)'/%3E%3Cellipse cx='50' cy='50' rx='29' ry='11' fill='none' stroke='white' stroke-width='7' transform='rotate(-45 50 50)'/%3E%3Ccircle cx='50' cy='50' r='6' fill='rgb(80,165,210)' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
-<!-- Landing page of design M (working name), from index_M_V2.html. CVC's is index.html; assets/design.js sends a
+<!-- Landing page of design Uni (id "m"), from index_M_V2.html. CVC's is index.html; assets/design.js sends a
      visitor to the landing page of the design they chose. -->
 <script src="assets/design.js"></script>
 <script>InteraptDesign.landing('index-m.html');</script>
 <style>
+  /* The colours are those of assets/design-m.css (--m-…), which has the reasons: change both. */
   :root {
+    --seite: #fff;
     --blau: #13306a;
+    --fuellung: #13306a;
+    --fuellung-hover: #005f9b;
+    --fuellung-text: #fff;
+    --kopflinie: #13306a;
     --text: #25282d;
     --leise: #5d626a;
     --linie: #dfe2e6;
+    --linie-stark: #bfc5cd;
+    --trenner: #92969b;
     --auswahl: #eef2f7;
+    --grau: #f5f6f8;
+    --knopf-hover: #dee2ea;
+    --fokus: #2773b7;
+    --fuss: #13306a;
+    --fuss-text: #fff;
+    --fuss-leise: #d8e1ef;
+    --fuss-linie: #405786;
     --schrift: Arial, Helvetica, sans-serif;
+  }
+  :root[data-theme="dark"] {
+    --seite: #0f1726;
+    --blau: #9cc0ee;
+    --fuellung: #9cc0ee;
+    --fuellung-hover: #e3eefb;
+    --fuellung-text: #13306a;
+    --kopflinie: rgb(80, 165, 210);
+    --text: #e4e8ef;
+    --leise: #a3adbd;
+    --linie: #2a3548;
+    --linie-stark: #566379;
+    --trenner: #7c879a;
+    --auswahl: #1c2940;
+    --grau: #172136;
+    --knopf-hover: #2b3a54;
+    --fokus: #6fb0ee;
+    --fuss: #9cc0ee;
+    --fuss-text: #13306a;
+    --fuss-leise: #13306a;
+    --fuss-linie: #7296c8;
+    color-scheme: dark;
   }
   * { box-sizing: border-box; }
   html { scroll-padding-top: 20px; }
-  body { margin: 0; color: var(--text); background: #fff; font: 1rem/1.6 var(--schrift); -webkit-font-smoothing: antialiased; }
+  body { margin: 0; color: var(--text); background: var(--seite); font: 1rem/1.6 var(--schrift); -webkit-font-smoothing: antialiased; }
   a { color: var(--blau); text-underline-offset: .2em; }
   button { font: inherit; }
   img { display: block; max-width: 100%; }
-  :focus-visible { outline: 3px solid #2773b7; outline-offset: 4px; }
+  :focus-visible { outline: 3px solid var(--fokus); outline-offset: 4px; }
   .breite { width: min(100% - 80px, 1160px); margin-inline: auto; }
-  .sprunglink { position: absolute; top: -100px; left: 20px; z-index: 2; padding: 12px 20px; background: #fff; }
+  .sprunglink { position: absolute; top: -100px; left: 20px; z-index: 2; padding: 12px 20px; background: var(--seite); }
   .sprunglink:focus { top: 12px; }
 
   /* Hochschulkopf: eine Wort-Bild-Marke und eine schlichte Projektkennung. */
-  .kopf { border-top: 3px solid var(--blau); }
+  .kopf { border-top: 3px solid var(--kopflinie); }
   .kopf-innen { min-height: 103px; display: flex; justify-content: space-between; align-items: center; gap: 28px; padding-block: 24px; }
   .logo { display: inline-flex; align-items: center; text-decoration: none; }
   .logo img { width: 280px; height: auto; }
+  /* dark: the logo's official negative version */
+  .logo-negativ, [data-theme="dark"] .logo-positiv { display: none; }
+  [data-theme="dark"] .logo-negativ { display: block; }
   .logo-text { color: var(--blau); font-size: 1rem; font-weight: 600; line-height: 1.4; }
   .projekt { text-align: right; }
   .projekt-name { display: block; color: var(--blau); font-size: 1.375rem; font-weight: 700; letter-spacing: .025em; line-height: 1.3; }
   .projekt-sub { display: block; color: var(--leise); font-size: .875rem; margin-top: 4px; }
   .kopf-ende { display: flex; align-items: center; gap: 20px; }
   .design-controls { display: flex; align-items: center; gap: 8px; }
-  .design-select { width: 3.75rem; padding: 2px 4px; border: 1px solid #bfc5cd; border-radius: 2px; color: var(--blau); background: #fff; font-size: .875rem; cursor: pointer; }
-  /* M has no dark mode: the toggle is greyed out, never hidden, as on every page of the design */
-  .theme-toggle { display: flex; padding: 4px; border: 0; border-radius: 2px; color: var(--blau); background: transparent; }
-  .theme-toggle:disabled { opacity: .4; cursor: not-allowed; }
+  .design-select { width: 3.75rem; padding: 2px 4px; border: 1px solid var(--linie-stark); border-radius: 2px; color: var(--blau); background: var(--seite); font-size: .875rem; cursor: pointer; }
+  .theme-toggle { display: flex; padding: 4px; border: 0; border-radius: 2px; color: var(--blau); background: transparent; cursor: pointer; transition: transform .3s ease; }
+  .theme-toggle:hover { transform: scale(1.2); }
   .theme-toggle svg { width: 22px; height: 22px; }
-  .icon-moon { display: none; }
+  .icon-moon, [data-theme="dark"] .icon-sun { display: none; }
+  [data-theme="dark"] .icon-moon { display: block; }
   .band { border-block: 1px solid var(--linie); }
   .band-innen { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0 24px; }
   .anmeldung { color: var(--leise); font-size: .8125rem; }
@@ -57,7 +97,7 @@
   .brotkrumen { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 43px; padding-block: 10px; color: var(--leise); font-size: .8125rem; }
   .brotkrumen a { color: var(--leise); text-decoration: none; }
   .brotkrumen a:hover { text-decoration: underline; }
-  .trenner { color: #92969b; }
+  .trenner { color: var(--trenner); }
 
   /* Kurze Einordnung, die Auswahl der Lernmodule steht im Vordergrund. */
   main { padding-bottom: 60px; }
@@ -69,47 +109,49 @@
   .praktikum h2 { margin: 0 0 13px 15px; color: var(--leise); font-size: .875rem; font-weight: 600; }
   .filter { display: grid; gap: 4px; }
   .filter button { display: block; width: 100%; padding: 13px 12px; border: 0; border-left: 3px solid transparent; background: transparent; color: var(--text); text-align: left; cursor: pointer; }
-  .filter button:hover { background: #f5f6f8; }
+  .filter button:hover { background: var(--grau); }
   .filter button[aria-pressed="true"] { border-left-color: var(--blau); background: var(--auswahl); color: var(--blau); }
   .filter-name { display: block; font-size: .9375rem; line-height: 1.4; }
   .filter button[aria-pressed="true"] .filter-name { font-weight: 600; }
   .filter-zusatz { display: block; margin-top: 4px; color: var(--leise); font-size: .8125rem; line-height: 1.4; }
 
   /* Ein durchgehendes Verzeichnis. Die Fotos werden vollständig gezeigt. */
-  .listenkopf { display: flex; justify-content: space-between; align-items: baseline; gap: 12px 24px; padding-bottom: 17px; border-bottom: 1px solid #bfc5cd; }
+  .listenkopf { display: flex; justify-content: space-between; align-items: baseline; gap: 12px 24px; padding-bottom: 17px; border-bottom: 1px solid var(--linie-stark); }
   .listenkopf h2 { margin: 0; color: var(--text); font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
   .bestand { flex: 0 0 auto; margin: 0; color: var(--leise); font-size: .875rem; }
   .karte { display: grid; grid-template-columns: 120px minmax(0, 1fr) 168px; align-items: center; gap: 22px; padding-block: 22px; border-bottom: 1px solid var(--linie); }
+  /* the photos keep their white plate in dark mode */
   .bild { display: flex; align-items: center; justify-content: center; width: 120px; height: 98px; border: 1px solid #e6e8eb; background: #fff; }
   .bild img { width: 100%; height: 100%; object-fit: contain; }
-  .bild-folgt { color: var(--leise); font-size: .8125rem; }
+  .bild-folgt { color: #5d626a; font-size: .8125rem; }
   .inhalt { min-width: 0; }
   .nr { margin: 0 0 3px; color: var(--leise); font-size: .8125rem; line-height: 1.4; }
   .karte h3 { margin: 0 0 7px; color: var(--blau); font-size: 1.0625rem; font-weight: 600; line-height: 1.4; overflow-wrap: anywhere; }
   .thema { margin: 0; color: var(--text); font-size: 1rem; line-height: 1.6; }
-  .modul-link { justify-self: end; display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; border: 1px solid var(--blau); border-radius: 2px; padding: 10px 16px; color: #fff; background: var(--blau); font-size: 1rem; font-weight: 600; line-height: 1.4; text-align: center; text-decoration: none; white-space: nowrap; }
-  .modul-link:hover { color: #fff; background: #0d2450; border-color: #0d2450; }
+  .modul-link { justify-self: end; display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; border: 1px solid var(--fuellung); border-radius: 2px; padding: 10px 16px; color: var(--fuellung-text); background: var(--fuellung); font-size: 1rem; font-weight: 600; line-height: 1.4; text-align: center; text-decoration: none; white-space: nowrap; }
+  .modul-link:hover { color: var(--fuellung-text); background: var(--fuellung-hover); border-color: var(--fuellung-hover); }
   .modul-status { justify-self: end; color: var(--leise); font-size: .8125rem; }
-  /* Beta: grey edge on white, navy text; quieter than the released modules' filled navy */
-  .modul-link.beta { color: var(--blau); background: #fff; border-color: #92969b; }
-  .modul-link.beta:hover { color: var(--blau); background: #f5f6f8; border-color: var(--blau); }
+  /* Beta: grey edge on the page's colour, navy text; quieter than the released modules' filled navy */
+  .modul-link.beta { color: var(--blau); background: var(--seite); border-color: var(--trenner); }
+  .modul-link.beta:hover { color: var(--blau); background: var(--knopf-hover); border-color: var(--blau); }
 
   /* Grundlagen: für alle Versuche und beide Praktika, darum über dem Verzeichnis und außerhalb der Auswahl links. */
   .grundlagen { grid-column: 2; }
   .grundlagen .karte { grid-template-columns: minmax(0, 1fr) 168px; padding-block: 18px; }
 
   /* Links und Bildnachweis aus der bisherigen Fassung. */
-  footer { background: var(--blau); color: #fff; }
+  footer { background: var(--fuss); color: var(--fuss-text); }
+  footer :focus-visible { outline-color: var(--fuss-text); }
   .fuss-innen { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 28px 64px; padding-block: 34px 28px; }
   .name { display: block; margin-bottom: 8px; font-size: 1.25rem; font-weight: 600; letter-spacing: .02em; }
-  .unter { color: #d8e1ef; font-size: .875rem; }
+  .unter { color: var(--fuss-leise); font-size: .875rem; }
   footer nav { display: grid; grid-template-columns: auto auto; align-content: start; gap: 10px 28px; padding-top: 5px; font-size: .875rem; }
-  footer a { color: #fff; text-decoration: none; }
+  footer a { color: var(--fuss-text); text-decoration: none; }
   footer a:hover { text-decoration: underline; }
   .feedback { display: block; margin-top: 12px; overflow-wrap: anywhere; }
-  .nachweis { padding-block: 18px 24px; border-top: 1px solid #405786; color: #d8e1ef; font-size: .75rem; line-height: 1.7; }
-  .nachweis a { color: #d8e1ef; text-decoration: underline; }
-  noscript p { padding: 20px; background: #f5f6f8; }
+  .nachweis { padding-block: 18px 24px; border-top: 1px solid var(--fuss-linie); color: var(--fuss-leise); font-size: .75rem; line-height: 1.7; }
+  .nachweis a { color: var(--fuss-leise); text-decoration: underline; }
+  noscript p { padding: 20px; background: var(--grau); }
 
   @media (max-width: 1040px) {
     .breite { width: calc(100% - 56px); }
@@ -127,7 +169,7 @@
     .grundlagen { grid-column: 1; }
     .praktikum { padding-top: 0; }
     .praktikum h2 { margin-left: 0; margin-bottom: 10px; }
-    .filter { grid-template-columns: 1fr 1fr; gap: 0; border-bottom: 1px solid #c7cdd5; }
+    .filter { grid-template-columns: 1fr 1fr; gap: 0; border-bottom: 1px solid var(--linie-stark); }
     .filter button { padding: 12px 14px; border-left: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; }
     .filter button[aria-pressed="true"] { border-bottom-color: var(--blau); }
     .filter-zusatz { font-size: .8125rem; }
@@ -175,7 +217,8 @@
 <header class="kopf">
   <div class="breite kopf-innen">
     <a class="logo" href="https://www.uni-goettingen.de" id="logo-link">
-      <img id="logo" src="assets/m/logo-goettingen.png" width="280" height="50" alt="Georg-August-Universität Göttingen">
+      <img class="logo-positiv" src="assets/m/logo-goettingen.png" width="280" height="50" alt="Georg-August-Universität Göttingen">
+      <img class="logo-negativ" src="assets/m/logo-goettingen-negativ.png" width="280" height="50" alt="Georg-August-Universität Göttingen">
     </a>
     <div class="kopf-ende">
       <div class="projekt">
@@ -184,7 +227,7 @@
       </div>
       <div class="design-controls">
         <select class="design-select" data-design-select aria-label="Design"></select>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Farbschema wechseln" disabled>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Farbschema wechseln">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="5"/>
             <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
@@ -425,18 +468,18 @@ FUSS_LINKS.filter(link => link.url).forEach(link => {
   document.getElementById("fuss-links").append(a);
 });
 
-// Logo missing: the university's name as text.
-(function () {
-  const img = document.getElementById("logo");
+// Logo missing: the university's name as text. For both versions; the text keeps the image's class, so only the
+// one of the current theme shows.
+document.querySelectorAll(".logo img").forEach(img => {
   function alsText() {
     const text = document.createElement("span");
-    text.className = "logo-text";
+    text.className = "logo-text " + img.className;
     text.innerHTML = "Georg-August-Universität<br>Göttingen";
     img.replaceWith(text);
   }
   if (img.complete && img.naturalWidth === 0) alsText();
   else img.addEventListener("error", alsText);
-})();
+});
 
 // Login state in the band, as on index.html: logged in → name and Abmelden; otherwise (also when the server
 // can't be reached) „Nicht angemeldet · Anmelden“.

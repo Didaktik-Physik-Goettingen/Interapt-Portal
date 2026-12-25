@@ -6,14 +6,14 @@
    <html data-theme="dark"> dark mode, where the design has one: on the student's wish (dark: true) or always
                             (onlyDark: true, Vibe), so the dark rules written for CVC serve that design too
 
-   'theme' keeps the student's own light/dark wish also while a design without dark mode is active: switching back
-   to CVC brings dark back. To add a design: one entry below, one stylesheet (assets/design-<id>.css, linked by the
+   'theme' keeps the student's own light/dark wish also while a design without a choice is active: switching back
+   to CVC or Uni brings dark back. To add a design: one entry below, one stylesheet (assets/design-<id>.css, linked by the
    pages), and the same entry in the modules' DESIGNS (theme.ts) and their index.html. A design without a landing
    page of its own uses CVC's (index.html) and restyles it. */
 (function () {
     var DESIGNS = [
         { id: 'cvc', label: 'CVC', dark: true,  landing: 'index.html' },
-        { id: 'm',   label: 'M',   dark: false, landing: 'index-m.html' },
+        { id: 'm',   label: 'Uni', dark: true,  landing: 'index-m.html' },   // the id is its working name: students have it stored
         { id: 'classic', label: 'Classic', dark: false, landing: 'index.html' },
         { id: 'barbie', label: 'Barbie', dark: false, landing: 'index.html' },
         { id: 'vibe', label: 'Vibe', dark: false, onlyDark: true, landing: 'index.html' }
